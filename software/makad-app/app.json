@@ -1,0 +1,88 @@
+{
+  "expo": {
+    "name": "Makad Control",
+    "slug": "makad-control",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "makad",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "bundleIdentifier": "com.jiyasingh.makadcontrol",
+      "buildNumber": "1",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Makad Control uses the camera so you can preview face tracking the way M4's head camera will.",
+        "NSMicrophoneUsageDescription": "Makad Control uses the microphone for wake-word commands and to let the eyes vibe to the room.",
+        "NSSpeechRecognitionUsageDescription": "Makad Control uses speech recognition so you can talk to M4 with the wake words M4, M4K4, and Makad.",
+        "NSMotionUsageDescription": "Makad Control uses the gyroscope and motion sensors so you can tilt the phone to steer M4's head.",
+        "NSBluetoothAlwaysUsageDescription": "Makad Control uses Bluetooth to scan for and pair with a nearby Makad droid.",
+        "NSBluetoothPeripheralUsageDescription": "Makad Control uses Bluetooth to pair with a nearby Makad droid.",
+        "NSLocalNetworkUsageDescription": "Makad Control uses the local network to reach the Raspberry Pi 5 (C0) over WebSocket.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.jiyasingh.makadcontrol",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.BLUETOOTH",
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#070807",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png",
+      "name": "Makad Control",
+      "themeColor": "#070807",
+      "backgroundColor": "#070807"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#070807"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Makad Control uses the camera so you can preview face tracking the way M4's head camera will.",
+          "microphonePermission": "Makad Control uses the microphone for wake-word commands and to let the eyes vibe to the room.",
+          "recordAudioAndroid": true
+        }
+      ],
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "Makad Control uses the gyroscope and motion sensors so you can tilt the phone to steer M4's head."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Makad Control uses the microphone for wake-word commands and to let the eyes vibe to the room.",
+          "recordAudioAndroid": true
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

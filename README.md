@@ -59,6 +59,17 @@ The design is ahead of the physical robot. The whole-robot CAD is integrated and
 
 `visuals/` are provisional references; several show superseded details (mouths, ear microphones, yoke-mounted ears).
 
+## Software
+
+Two controllers share one simulator and the v1 WebSocket protocol. Both run with no robot attached. Lime on near-black, Montserrat and Inter.
+
+| App | Path | What it is |
+|---|---|---|
+| Web console | [`software/makad-control`](software/makad-control/) | Vite + React console: eyes, head, drive, voice, status. `npm run dev` serves it on port 43123. |
+| iPhone app | [`software/makad-app`](software/makad-app/) | Expo app **Makad Control** (`com.jiyasingh.makadcontrol`). Simulator by default, with pairing, routines, telemetry, and a camera screen. The static web export is committed at `software/makad-app/web-dist`. TestFlight steps are in that folder's README. |
+
+A real C0 bridge, when the bench is up, is a WebSocket at `ws://192.168.4.1:8765`. Until then the onboard simulator is the connection that moves.
+
 ## Immediate next work
 
 - **Receive and measure** the ordered parts; record them in the BOM and correct dependent CAD.
@@ -103,6 +114,8 @@ project/01-system/       system studies and ledgers          reference
 project/02-prototypes/   risk prototypes and early CAD       reference
 project/03-build/        decisions, BOM, CAD, PCBs, harness  governs
 project/04-print/        print lab, workflow, STL exports
+software/makad-control/  web console (Vite). Simulator, no keys
+software/makad-app/      Expo app Makad Control, plus web-dist
 visuals/                 provisional renders
 archive/                 earlier memory logs
 MEMORY.md                chronological log of turning points
